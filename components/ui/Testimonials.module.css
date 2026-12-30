@@ -1,0 +1,144 @@
+.shell {
+  max-width: 920px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.card {
+  min-height: 270px;
+  border-radius: 35px;
+  padding: 40px 54px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quote {
+  position: absolute;
+  left: 42px;
+  top: 14px;
+  font-size: 120px;
+  line-height: 1;
+  color: rgba(112, 75, 231, 0.09);
+  font-family: Georgia, serif;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.text {
+  font-size: 17px;
+  line-height: 2.1;
+  color: #393352;
+  position: relative;
+  margin-bottom: 24px;
+  animation: textIn 0.35s ease;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.avatar {
+  width: 49px;
+  height: 49px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #d8ccff, #ac95fa);
+  color: #5232bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 19px;
+  flex: none;
+}
+
+.person strong {
+  display: block;
+  font-size: 14px;
+}
+
+.person small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+  border: 1px solid #fff;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.arrow:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 10px;
+  border: 0;
+  padding: 0;
+  background: #ccc3ef;
+  transition: all 0.25s;
+}
+
+.dotActive {
+  width: 25px;
+  background: var(--purple);
+}
+
+@keyframes textIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 30px 22px;
+    border-radius: 28px;
+    min-height: 0;
+  }
+  .text {
+    font-size: 14.5px;
+    line-height: 2;
+  }
+  .quote {
+    left: 18px;
+    top: 8px;
+    font-size: 88px;
+  }
+}

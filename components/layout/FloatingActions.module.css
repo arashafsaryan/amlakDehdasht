@@ -1,0 +1,72 @@
+.whatsapp {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 60;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #34daa0, #12bd84);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 25px rgba(19, 188, 134, 0.3), 0 0 0 6px rgba(255, 255, 255, 0.5);
+  transition: transform 0.25s;
+}
+
+.whatsapp:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.whatsapp svg {
+  width: 34px;
+  height: 34px;
+}
+
+.backTop {
+  position: fixed;
+  left: 28px;
+  bottom: 94px;
+  z-index: 59;
+  width: 43px;
+  height: 43px;
+  border-radius: 15px;
+  border: 1px solid #fff;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--purple);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s;
+}
+
+.backTopVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (max-width: 1024px) {
+  /* Keep floating buttons above the bottom menu. */
+  .whatsapp {
+    width: 54px;
+    height: 54px;
+    left: 16px;
+    bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+  }
+  .whatsapp svg {
+    width: 30px;
+    height: 30px;
+  }
+  .backTop {
+    left: 22px;
+    bottom: calc(166px + env(safe-area-inset-bottom, 0px));
+    width: 40px;
+    height: 40px;
+  }
+}

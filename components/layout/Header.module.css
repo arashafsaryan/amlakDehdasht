@@ -1,0 +1,230 @@
+.header {
+  height: var(--header-h);
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.scrolled {
+  background: rgba(239, 241, 255, 0.92);
+  box-shadow: 0 8px 28px rgba(63, 58, 130, 0.07);
+}
+
+.inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 34px;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #24203f;
+  padding: 4px 2px 0;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: var(--purple);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: 8px;
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #8a5df3, #5d36dc);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+
+.navLinkActive {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.navLinkActive::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  flex: none;
+}
+
+.btnListing {
+  height: 50px;
+  padding: 0 22px;
+  font-size: 13.5px;
+  border-radius: 27px;
+}
+
+.btnLogin {
+  height: 50px;
+  padding: 0 20px;
+  font-size: 13px;
+  border-radius: 27px;
+}
+
+.btnLogin .icon,
+.btnListing .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.accountMenu {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 250px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid #eeeaff;
+  z-index: 80;
+  animation: dropIn 0.18s ease;
+}
+
+.accountMenu strong {
+  display: block;
+  font-size: 14px;
+}
+
+.accountMenu small {
+  display: block;
+  color: var(--muted);
+  margin: 3px 0 12px;
+  direction: ltr;
+  text-align: right;
+}
+
+.menuBtn {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #f3efff;
+  color: var(--purple-dark);
+  padding: 9px;
+  font-weight: 600;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.menuBtn:hover {
+  background: #e8e0ff;
+}
+
+.menuBtn svg {
+  width: 17px;
+  height: 17px;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1240px) {
+  .nav {
+    gap: 22px;
+  }
+  .navLink {
+    font-size: 13.5px;
+  }
+  .inner {
+    gap: 16px;
+  }
+  .btnLogin {
+    padding: 0 15px;
+  }
+  .btnListing {
+    padding: 0 17px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav {
+    display: none;
+  }
+  .scrolled {
+    background: rgba(239, 241, 255, 0.97);
+  }
+  .btnListing,
+  .btnLogin {
+    height: 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    gap: 8px;
+  }
+  .actions {
+    gap: 7px;
+  }
+  .btnLogin {
+    height: 43px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+  .btnLogin .icon {
+    display: none;
+  }
+  .btnListing {
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border-radius: 15px;
+  }
+  .btnListing span {
+    display: none;
+  }
+  .accountMenu {
+    top: 52px;
+  }
+}
+
+@media (max-width: 350px) {
+  .btnLogin .icon {
+    display: block;
+  }
+  .btnLogin span {
+    display: none;
+  }
+  .btnLogin {
+    width: 43px;
+    padding: 0;
+    border-radius: 15px;
+  }
+}

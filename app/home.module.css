@@ -1,0 +1,36 @@
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.moreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.moreBtn {
+  padding: 12px 26px;
+  border-radius: 22px;
+  font-size: 13px;
+}
+
+.ctaSection {
+  padding-top: 10px;
+  padding-bottom: 40px;
+}
+
+@media (max-width: 1024px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .servicesGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

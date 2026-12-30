@@ -1,0 +1,48 @@
+.fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
+  color: #4f456e;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(42, 35, 95, 0.14);
+  backdrop-filter: blur(10px);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.fav:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.fav svg {
+  width: 17px;
+  height: 17px;
+}
+
+.active {
+  background: #f2edff;
+  color: var(--purple);
+  border-color: #e0d4ff;
+}
+
+.active svg {
+  fill: currentColor;
+}
+
+@media (max-width: 600px) {
+  .fav {
+    height: 38px;
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .fav span {
+    display: none;
+  }
+}

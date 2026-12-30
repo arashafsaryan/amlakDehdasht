@@ -1,0 +1,286 @@
+.hero {
+  position: relative;
+  padding: 34px 0 12px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  right: -150px;
+  top: -190px;
+  background: radial-gradient(circle, rgba(133, 106, 255, 0.18), transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 36px;
+}
+
+.copy {
+  position: relative;
+  z-index: 5;
+  padding-top: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 22px rgba(70, 71, 135, 0.07);
+  color: var(--purple-dark);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--purple);
+}
+
+.title {
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.55;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  color: #19143d;
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+.title span {
+  background: linear-gradient(90deg, #7449ed, #5733d3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: clamp(15px, 1.8vw, 19px);
+  color: #34304e;
+  font-weight: 500;
+  line-height: 1.95;
+  max-width: 540px;
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 18px;
+  font-size: 11.5px;
+  color: #302b4d;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 22px rgba(70, 71, 135, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.chip svg {
+  width: 20px;
+  height: 20px;
+  color: var(--purple);
+}
+
+/* Visual */
+.visual {
+  position: relative;
+  height: 420px;
+  z-index: 2;
+}
+
+.blob {
+  position: absolute;
+  inset: 26px 8px 12px 0;
+  background: linear-gradient(145deg, rgba(116, 153, 255, 0.3), rgba(179, 158, 255, 0.2) 55%, rgba(255, 255, 255, 0.5));
+  border-radius: 43% 48% 39% 48% / 29% 37% 42% 45%;
+  transform: rotate(-3deg);
+}
+
+.photoWrap {
+  position: absolute;
+  inset: 16px 0 14px 0;
+  overflow: hidden;
+  border-radius: 44% 40% 43% 46% / 27% 31% 41% 43%;
+  transform: rotate(-2deg);
+  box-shadow: 0 30px 50px rgba(70, 79, 157, 0.2), inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  background: linear-gradient(135deg, #a4b6ed, #ddd7ff);
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center 53%;
+  transform: scale(1.08) rotate(2deg);
+  filter: saturate(0.95) contrast(1.02);
+}
+
+.photoWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(91, 119, 226, 0.2), transparent 34%, rgba(44, 36, 109, 0.04) 60%, rgba(238, 240, 255, 0.9) 100%);
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  right: 6px;
+  top: 62px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 28px rgba(68, 65, 134, 0.12), inset 0 0 0 1px rgba(191, 186, 255, 0.2);
+  backdrop-filter: blur(15px);
+  color: #312c4c;
+  font-size: 12px;
+  line-height: 1.8;
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  right: 24px;
+  border-width: 10px 0 0 14px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(255, 255, 255, 0.9);
+  transform: rotate(20deg);
+}
+
+.bubble svg {
+  width: 22px;
+  height: 22px;
+  color: #754be9;
+  fill: #754be9;
+  stroke: #754be9;
+}
+
+.mini {
+  position: absolute;
+  left: -20px;
+  bottom: -16px;
+  width: 240px;
+  height: 205px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 18px rgba(75, 70, 145, 0.12));
+}
+
+.mini svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 0;
+  }
+  .visual {
+    height: 400px;
+    width: min(100%, 600px);
+    margin: 4px auto 0;
+  }
+  /* No endless animation on phones and tablets: less GPU work while scrolling. */
+  .bubble {
+    animation: none;
+  }
+  .mini {
+    width: 200px;
+    height: 172px;
+    left: -8px;
+    bottom: -12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 18px;
+  }
+  .pill {
+    font-size: 10.5px;
+    padding: 6px 12px;
+    margin-bottom: 14px;
+  }
+  .title {
+    font-size: 29px;
+    line-height: 1.6;
+    letter-spacing: -0.7px;
+  }
+  .subtitle {
+    font-size: 14.5px;
+  }
+  .trust {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .chip {
+    font-size: 10.5px;
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .chip svg {
+    width: 17px;
+    height: 17px;
+  }
+  .visual {
+    height: 280px;
+    margin-top: 12px;
+  }
+  .bubble {
+    right: 0;
+    top: 42px;
+    padding: 9px 12px;
+    font-size: 10px;
+    border-radius: 20px;
+  }
+  .bubble svg {
+    width: 18px;
+    height: 18px;
+  }
+  .mini {
+    width: 146px;
+    height: 126px;
+    bottom: -6px;
+    left: -6px;
+  }
+}

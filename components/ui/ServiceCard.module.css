@@ -1,0 +1,127 @@
+.card {
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-width: 0;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  left: -40px;
+  top: -40px;
+  background: rgba(125, 94, 239, 0.08);
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 25px 48px rgba(66, 58, 139, 0.15);
+}
+
+.iconWrap {
+  width: 61px;
+  height: 61px;
+  border-radius: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--purple);
+  background: linear-gradient(145deg, #f0ebff, #e2d8ff);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 20px rgba(97, 66, 207, 0.12);
+  margin-bottom: 20px;
+  flex: none;
+}
+
+.iconWrap svg {
+  width: 30px;
+  height: 30px;
+}
+
+.tone1 .iconWrap {
+  color: #377fd9;
+  background: linear-gradient(145deg, #ebf4ff, #dceaff);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 20px rgba(55, 110, 190, 0.12);
+}
+
+.tone2 .iconWrap {
+  color: #18a77f;
+  background: linear-gradient(145deg, #e7fbf5, #d9f7ee);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 20px rgba(24, 150, 120, 0.12);
+}
+
+.tone3 .iconWrap {
+  color: #d1892c;
+  background: linear-gradient(145deg, #fff6e6, #ffecd0);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 20px rgba(190, 130, 40, 0.12);
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+.text {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.95;
+  margin-bottom: 18px;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #413b5d;
+}
+
+.points svg {
+  width: 19px;
+  height: 19px;
+  padding: 3px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--purple);
+  stroke-width: 2.5;
+  flex: none;
+}
+
+.link {
+  margin-top: auto;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--purple);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+}
+
+.link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s;
+}
+
+.link:hover svg {
+  transform: translateX(-4px);
+}

@@ -1,0 +1,24 @@
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.anchor {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.anchor:target article {
+  box-shadow: 0 0 0 2px rgba(105, 70, 232, 0.4), 0 25px 48px rgba(66, 58, 139, 0.15);
+}
+
+.ctaSection {
+  padding-top: 20px;
+}
+
+@media (max-width: 780px) {
+  .servicesGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
