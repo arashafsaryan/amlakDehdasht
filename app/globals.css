@@ -302,6 +302,19 @@ ul {
   height: 48px;
 }
 
+/* Native selects: hide the browser arrow and use a consistent custom one. */
+.formGroup select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-left: 40px;
+  background-color: rgba(248, 247, 255, 0.9);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c4fe0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 9.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 13px center;
+  background-size: 17px;
+  cursor: pointer;
+}
+
 .formGroup textarea {
   min-height: 100px;
   resize: vertical;
@@ -312,7 +325,7 @@ ul {
 .formGroup select:focus,
 .formGroup textarea:focus {
   border-color: #ae9af3;
-  background: #fff;
+  background-color: #fff;
   box-shadow: 0 0 0 4px rgba(105, 70, 232, 0.09);
 }
 
