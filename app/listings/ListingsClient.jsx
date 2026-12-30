@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Icon from "@/components/ui/Icon";
+import Select from "@/components/ui/Select";
 import PropertyCard from "@/components/ui/PropertyCard";
 import { cities, DEAL_TYPES, PROPERTY_TYPES, properties } from "@/lib/data";
 import { faNumber, normalizeDigits } from "@/lib/format";
@@ -15,6 +16,16 @@ const SORTS = [
   { value: "cheapest", label: "ارزان‌ترین" },
   { value: "expensive", label: "گران‌ترین" },
   { value: "largest", label: "بزرگ‌ترین متراژ" },
+];
+
+const CITY_OPTIONS = [
+  { value: "all", label: "همه شهرها" },
+  ...cities.map((item) => ({ value: item.slug, label: item.name })),
+];
+
+const TYPE_OPTIONS = [
+  { value: "all", label: "همه املاک" },
+  ...PROPERTY_TYPES.map((item) => ({ value: item, label: item })),
 ];
 
 const priceValue = (property) => (property.dealType === "rent" ? property.deposit || 0 : property.price);
@@ -116,55 +127,29 @@ export default function ListingsClient() {
             />
           </div>
 
-          <label htmlFor="listCity" className="sr-only">
-            فیلتر شهر
-          </label>
-          <select
-            id="listCity"
+          <Select
             className={styles.select}
             value={city}
-            onChange={(event) => setCity(event.target.value)}
-          >
-            <option value="all">همه شهرها</option>
-            {cities.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.name}
-              </option>
-            ))}
-          </select>
+            onChange={setCity}
+            options={CITY_OPTIONS}
+            ariaLabel="فیلتر شهر"
+          />
 
-          <label htmlFor="listType" className="sr-only">
-            فیلتر نوع ملک
-          </label>
-          <select
-            id="listType"
+          <Select
             className={styles.select}
             value={type}
-            onChange={(event) => setType(event.target.value)}
-          >
-            <option value="all">همه املاک</option>
-            {PROPERTY_TYPES.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+            onChange={setType}
+            options={TYPE_OPTIONS}
+            ariaLabel="فیلتر نوع ملک"
+          />
 
-          <label htmlFor="listSort" className="sr-only">
-            ترتیب نمایش
-          </label>
-          <select
-            id="listSort"
+          <Select
             className={styles.select}
             value={sort}
-            onChange={(event) => setSort(event.target.value)}
-          >
-            {SORTS.map((item) => (
-              <option key={item.value} value={item.value}>
-                {item.label}
-              </option>
-            ))}
-          </select>
+            onChange={setSort}
+            options={SORTS}
+            ariaLabel="ترتیب نمایش"
+          />
 
           <button
             type="button"

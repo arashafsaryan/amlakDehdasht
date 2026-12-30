@@ -1,4 +1,6 @@
 .toolbar {
+  position: relative;
+  z-index: 20;
   padding: 16px 18px;
   border-radius: 25px;
   display: flex;
@@ -84,22 +86,9 @@
   box-shadow: 0 0 0 4px rgba(112, 74, 233, 0.1);
 }
 
-.select {
-  height: 42px;
-  border-radius: 15px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.92);
-  padding: 0 12px;
-  font-size: 12.5px;
-  outline: none;
-  color: var(--ink);
-  cursor: pointer;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.select:focus {
-  border-color: #b8a5f6;
-  box-shadow: 0 0 0 4px rgba(112, 74, 233, 0.1);
+.tools .select {
+  flex: 0 1 152px;
+  min-width: 128px;
 }
 
 .reset {
@@ -217,10 +206,13 @@
     width: 100%;
     flex: none;
   }
-  .select {
+  .tools .select {
     flex: 1 1 calc(50% - 5px);
     min-width: 0;
     max-width: 100%;
+  }
+  .reset {
+    flex: 1 1 100%;
   }
   .grid {
     grid-template-columns: 1fr;
