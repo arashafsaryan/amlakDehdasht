@@ -1,12 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/ui/Icon";
 import PropertyCard from "@/components/ui/PropertyCard";
-import FavoriteButton from "@/components/ui/FavoriteButton";
+import PropertyGallery from "@/components/ui/PropertyGallery";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { cities, findProperty, properties, SITE } from "@/lib/data";
-import { DEAL_LABELS, faNumber, priceParts, toman } from "@/lib/format";
+import { DEAL_LABELS, faNumber, toman } from "@/lib/format";
 import styles from "./PropertyDetail.module.css";
 
 export function generateStaticParams() {
@@ -29,11 +28,40 @@ export default async function PropertyPage({ params }) {
   const property = findProperty(slug);
   if (!property) notFound();
 
-  const price = priceParts(property);
+  const images = property.images?.length ? property.images : [property.image];
   const listingCode = faNumber(properties.findIndex((item) => item.slug === property.slug) + 101);
-  const priceNote =
-    property.dealType === "rent" && property.deposit ? `ودیعه ${toman(property.deposit)}` : null;
   const city = cities.find((item) => item.slug === property.citySlug);
+  const isRent = property.dealType === "rent";
+
+  const primaryPrice = isRent
+    ? { label: "اجاره ماهانه", value: faNumber(property.rent ?? property.price) }
+    : property.dealType === "mortgage"
+      ? { label: "رهن کامل", value: faNumber(property.price) }
+      : { label: "قیمت فروش", value: faNumber(property.price) };
+
+  const specs = [
+    { icon: "ruler", value: `${faNumber(property.area)} متر`, label: "متراژ" },
+    property.bedrooms
+      ? { icon: "bed", value: `${faNumber(property.bedrooms)} خواب`, label: "اتاق خواب" }
+      : null,
+    property.bathrooms
+      ? { icon: "bath", value: `${faNumber(property.bathrooms)} سرویس`, label: "سرویس بهداشتی" }
+      : null,
+    { icon: "building", value: property.propertyType, label: "نوع ملک" },
+    property.yearBuilt ? { icon: "clock", value: property.yearBuilt, label: "سال ساخت" } : null,
+    { icon: "car", value: property.parking ? "دارد" : "ندارد", label: "پارکینگ" },
+  ].filter(Boolean);
+
+  const metaRows = [
+    { label: "نوع معامله", value: DEAL_LABELS[property.dealType] },
+    { label: "نوع ملک", value: property.propertyType },
+    { label: "موقعیت", value: `${property.city}، ${property.district}` },
+    property.floor ? { label: "طبقه / موقعیت", value: property.floor } : null,
+    property.yearBuilt ? { label: "سال ساخت", value: property.yearBuilt } : null,
+    { label: "کد ملک", value: listingCode },
+    { label: "تاریخ انتشار", value: property.publishedAt },
+  ].filter(Boolean);
+
   const related = [
     ...properties.filter((item) => item.citySlug === property.citySlug && item.slug !== property.slug),
     ...properties.filter((item) => item.citySlug !== property.citySlug && item.slug !== property.slug),
@@ -42,6 +70,9 @@ export default async function PropertyPage({ params }) {
   const waText = encodeURIComponent(
     `سلام، درباره آگهی «${property.title}» در ${property.district}، ${property.city} سوال داشتم.`
   );
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${property.city} ${property.district}`
+  )}`;
 
   return (
     <div className={styles.wrap}>
@@ -62,151 +93,157 @@ export default async function PropertyPage({ params }) {
 
         <div className={styles.layout}>
           <div className={styles.main}>
-            <div className={styles.gallery}>
-              <Image
-                src={property.image}
-                alt={`${property.title} در ${property.district}، ${property.city}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 62vw"
-                className={styles.galleryImg}
-              />
-              <span className={`${styles.badge} ${styles[property.dealType] || ""}`}>
-                {DEAL_LABELS[property.dealType]}
-              </span>
-              <div className={styles.favSlot}>
-                <FavoriteButton slug={property.slug} />
-              </div>
-            </div>
+            <PropertyGallery
+              images={images}
+              alt={`${property.title} در ${property.district}، ${property.city}`}
+              dealType={property.dealType}
+              dealLabel={DEAL_LABELS[property.dealType]}
+              slug={property.slug}
+            />
 
-            <div className={`glassPanel ${styles.card}`}>
-              <div className={styles.topRow}>
-                <div>
-                  <h1 className={styles.title}>{property.title}</h1>
-                  <p className={styles.location}>
-                    <Icon name="pin" />
-                    {property.district}، {property.city}
-                    {city ? ` (${city.tagline})` : ""}
-                  </p>
+            <section className={`glassPanel ${styles.headCard}`} aria-labelledby="property-title">
+              <div className={styles.headInfo}>
+                <div className={styles.tagRow}>
+                  <span className={styles.codeTag}>کد ملک: {listingCode}</span>
+                  <span className={styles.codeTag}>{property.propertyType}</span>
+                  <span className={styles.codeTag}>انتشار: {property.publishedAt}</span>
                 </div>
-                <div className={styles.priceBox}>
-                  <div className={styles.price}>
-                    {price.main} <small>{price.suffix}</small>
+                <h1 id="property-title" className={styles.title}>
+                  {property.title}
+                </h1>
+                <p className={styles.location}>
+                  <Icon name="pin" />
+                  {property.district}، {property.city}
+                  {city ? ` — ${city.tagline}` : ""}
+                </p>
+              </div>
+
+              <div className={styles.priceCard}>
+                <span className={styles.priceLabel}>{primaryPrice.label}</span>
+                <div className={styles.price}>
+                  {primaryPrice.value} <small>تومان</small>
+                </div>
+                {isRent && property.deposit ? (
+                  <div className={styles.depositRow}>
+                    <span>ودیعه</span>
+                    <strong>{toman(property.deposit)}</strong>
                   </div>
-                  {priceNote ? <span className={styles.priceNote}>{priceNote}</span> : null}
-                </div>
+                ) : null}
               </div>
+            </section>
 
+            <section className={`glassPanel ${styles.card}`} aria-labelledby="specs-title">
+              <h2 id="specs-title" className={styles.sectionTitle}>
+                مشخصات کلی
+              </h2>
               <div className={styles.specs}>
-                <div className={styles.spec}>
-                  <Icon name="ruler" />
-                  <strong>{faNumber(property.area)} متر</strong>
-                  <span>متراژ</span>
-                </div>
-                {property.bedrooms ? (
-                  <div className={styles.spec}>
-                    <Icon name="bed" />
-                    <strong>{faNumber(property.bedrooms)} خواب</strong>
-                    <span>اتاق خواب</span>
+                {specs.map((spec) => (
+                  <div key={spec.label} className={styles.spec}>
+                    <span className={styles.specIcon} aria-hidden="true">
+                      <Icon name={spec.icon} />
+                    </span>
+                    <div className={styles.specText}>
+                      <strong>{spec.value}</strong>
+                      <span>{spec.label}</span>
+                    </div>
                   </div>
-                ) : null}
-                {property.bathrooms ? (
-                  <div className={styles.spec}>
-                    <Icon name="bath" />
-                    <strong>{faNumber(property.bathrooms)} سرویس</strong>
-                    <span>سرویس بهداشتی</span>
-                  </div>
-                ) : null}
-                <div className={styles.spec}>
-                  <Icon name="building" />
-                  <strong>{property.propertyType}</strong>
-                  <span>نوع ملک</span>
-                </div>
-                {property.yearBuilt ? (
-                  <div className={styles.spec}>
-                    <Icon name="clock" />
-                    <strong>{property.yearBuilt}</strong>
-                    <span>سال ساخت</span>
-                  </div>
-                ) : null}
-                {property.parking ? (
-                  <div className={styles.spec}>
-                    <Icon name="car" />
-                    <strong>دارد</strong>
-                    <span>پارکینگ</span>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-
-            <div className={`glassPanel ${styles.card}`}>
-              <h2 className={styles.sectionTitle}>توضیحات ملک</h2>
-              <p className={styles.desc}>{property.description}</p>
-
-              <h3 className={styles.sectionTitle} style={{ marginTop: 22 }}>
-                امکانات و ویژگی‌ها
-              </h3>
-              <div className={styles.chips}>
-                {property.features.map((feature) => (
-                  <span key={feature}>{feature}</span>
                 ))}
               </div>
+            </section>
 
-              <Link href="/contact" className={`primaryBtn ${styles.callBtn}`} style={{ padding: "0 24px" }}>
-                <Icon name="headset" />
-                درخواست بازدید حضوری
-              </Link>
-            </div>
+            <section className={`glassPanel ${styles.card}`} aria-labelledby="desc-title">
+              <h2 id="desc-title" className={styles.sectionTitle}>
+                توضیحات ملک
+              </h2>
+              <p className={styles.desc}>{property.description}</p>
+
+              <h3 className={`${styles.sectionTitle} ${styles.subTitle}`}>امکانات و ویژگی‌ها</h3>
+              <ul className={styles.features}>
+                {property.features.map((feature) => (
+                  <li key={feature}>
+                    <span aria-hidden="true">
+                      <Icon name="check" />
+                    </span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className={`glassPanel ${styles.card}`} aria-labelledby="location-title">
+              <h2 id="location-title" className={styles.sectionTitle}>
+                موقعیت ملک
+              </h2>
+              <div className={styles.locationBox}>
+                <span className={styles.mapBadge} aria-hidden="true">
+                  <Icon name="pin" />
+                </span>
+                <div className={styles.locationInfo}>
+                  <strong>
+                    {property.district}، {property.city}
+                  </strong>
+                  <span>{SITE.address}</span>
+                </div>
+                <a
+                  className={styles.mapBtn}
+                  href={mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  مشاهده روی نقشه
+                  <Icon name="chevron-left" />
+                </a>
+              </div>
+            </section>
           </div>
 
           <aside className={styles.aside}>
             <div className={`glassPanel ${styles.consultant}`}>
-              <div className={styles.avatar} aria-hidden="true">
-                {SITE.consultant.charAt(0)}
+              <div className={styles.consultHead}>
+                <div className={styles.avatar} aria-hidden="true">
+                  {SITE.consultant.charAt(0)}
+                </div>
+                <strong>{SITE.consultant}</strong>
+                <small>{SITE.consultantRole}</small>
+                <span className={styles.onlineBadge}>
+                  <i aria-hidden="true" />
+                  پاسخگویی سریع
+                </span>
               </div>
-              <strong>{SITE.consultant}</strong>
-              <small>{SITE.consultantRole}</small>
-              <div className={styles.contactBtns}>
-                <a href={SITE.phoneHref} className={`primaryBtn ${styles.callBtn}`}>
-                  <Icon name="phone" />
-                  تماس: {SITE.phone}
-                </a>
-                <a
-                  href={`${SITE.whatsapp}?text=${waText}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`glassBtn ${styles.waBtn}`}
-                >
-                  <Icon name="whatsapp" />
-                  گفتگو در واتساپ
-                </a>
+              <div className={styles.consultBody}>
+                <div className={styles.contactBtns}>
+                  <a href={SITE.phoneHref} className={`primaryBtn ${styles.callBtn}`}>
+                    <Icon name="phone" />
+                    تماس: {SITE.phone}
+                  </a>
+                  <a
+                    href={`${SITE.whatsapp}?text=${waText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.waBtn}
+                  >
+                    <Icon name="whatsapp" />
+                    گفتگو در واتساپ
+                  </a>
+                  <Link href="/contact" className={`glassBtn ${styles.visitBtn}`}>
+                    <Icon name="headset" />
+                    درخواست بازدید حضوری
+                  </Link>
+                </div>
+                <p className={styles.note}>
+                  مشاوره و هماهنگی بازدید کاملاً رایگان است. کد ملک: {listingCode}
+                </p>
               </div>
-              <p className={styles.note}>
-                مشاوره و هماهنگی بازدید کاملاً رایگان است. کد ملک: {listingCode}
-              </p>
             </div>
 
             <div className={`glassPanel ${styles.metaCard}`}>
-              <div className={styles.metaRow}>
-                <span>نوع معامله</span>
-                <strong>{DEAL_LABELS[property.dealType]}</strong>
-              </div>
-              <div className={styles.metaRow}>
-                <span>موقعیت</span>
-                <strong>
-                  {property.city}، {property.district}
-                </strong>
-              </div>
-              {property.floor ? (
-                <div className={styles.metaRow}>
-                  <span>طبقه / موقعیت</span>
-                  <strong>{property.floor}</strong>
+              <h3 className={styles.metaTitle}>جزئیات آگهی</h3>
+              {metaRows.map((row) => (
+                <div key={row.label} className={styles.metaRow}>
+                  <span>{row.label}</span>
+                  <strong>{row.value}</strong>
                 </div>
-              ) : null}
-              <div className={styles.metaRow}>
-                <span>تاریخ انتشار</span>
-                <strong>{property.publishedAt}</strong>
-              </div>
+              ))}
             </div>
           </aside>
         </div>
