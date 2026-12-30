@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Logo from "@/components/ui/Logo";
 import Icon from "@/components/ui/Icon";
 import { useApp } from "@/components/providers/AppContext";
+import { SITE } from "@/lib/data";
 import styles from "./Header.module.css";
 
 const NAV = [
@@ -31,7 +32,7 @@ export default function Header() {
   const menuRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -76,6 +77,25 @@ export default function Header() {
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+      <div className={styles.topbar}>
+        <div className={`container ${styles.topInner}`}>
+          <div className={styles.topInfo}>
+            <a href={SITE.phoneHref}>
+              <Icon name="phone" />
+              {SITE.phone}
+            </a>
+            <span>
+              <Icon name="clock" />
+              {SITE.hours}
+            </span>
+          </div>
+          <span className={styles.topNote}>
+            <Icon name="pin" />
+            دهدشت، بلوار شهید مطهری — مشاوره بازدید رایگان
+          </span>
+        </div>
+      </div>
+
       <div className={`container ${styles.inner}`}>
         <Logo />
 
