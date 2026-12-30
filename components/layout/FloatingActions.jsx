@@ -7,9 +7,15 @@ import styles from "./FloatingActions.module.css";
 
 export default function FloatingActions() {
   const [visible, setVisible] = useState(false);
+  const [inHero, setInHero] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 520);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setVisible(y > 520);
+      // Keep the hero clean: the WhatsApp button fades in after the hero section.
+      setInHero(y < 380);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -21,8 +27,9 @@ export default function FloatingActions() {
         href={SITE.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        className={styles.whatsapp}
+        className={`${styles.whatsapp} ${inHero ? "" : styles.whatsappVisible}`}
         aria-label="گفتگو در واتساپ"
+        tabIndex={inHero ? -1 : 0}
       >
         <Icon name="whatsapp" />
       </a>

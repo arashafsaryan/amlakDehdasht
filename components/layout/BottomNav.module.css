@@ -50,8 +50,9 @@
 
   .active,
   .active:active {
-    color: var(--purple);
-    background: var(--purple-soft);
+    color: #fff;
+    background: linear-gradient(135deg, #7c5cf2, #532fd2);
+    box-shadow: 0 10px 20px rgba(83, 47, 210, 0.34);
     font-weight: 700;
   }
 }
