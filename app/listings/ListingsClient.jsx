@@ -211,7 +211,7 @@ export default function ListingsClient() {
         {city !== "all" ? (
           <span>شهر انتخاب‌شده: {cities.find((item) => item.slug === city)?.name}</span>
         ) : (
-          <span>دهشت و شهرهای اطراف</span>
+          <span>دهدشت و شهرهای اطراف</span>
         )}
       </div>
 
