@@ -5,15 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Icon from "@/components/ui/Icon";
 import Select from "@/components/ui/Select";
 import PropertyCard from "@/components/ui/PropertyCard";
-import {
-  AREA_RANGES,
-  cities,
-  DEAL_TYPES,
-  PRICE_RANGES,
-  PROPERTY_TYPES,
-  properties,
-} from "@/lib/data";
-import { faNumber, inRange, normalizeDigits } from "@/lib/format";
+import { cities, DEAL_TYPES, PROPERTY_TYPES, properties } from "@/lib/data";
+import { AREA_RANGES, faNumber, inRange, normalizeDigits, PRICE_RANGES } from "@/lib/format";
 import styles from "./ListingsClient.module.css";
 
 const TABS = [{ value: "all", label: "همه آگهی‌ها" }, ...DEAL_TYPES];
@@ -218,7 +211,7 @@ export default function ListingsClient() {
         {city !== "all" ? (
           <span>شهر انتخاب‌شده: {cities.find((item) => item.slug === city)?.name}</span>
         ) : (
-          <span>دهدشت و شهرهای اطراف</span>
+          <span>دهشت و شهرهای اطراف</span>
         )}
       </div>
 

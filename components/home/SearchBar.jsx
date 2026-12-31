@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/ui/Icon";
 import Select from "@/components/ui/Select";
-import { AREA_RANGES, cities, PRICE_RANGES, PROPERTY_TYPES } from "@/lib/data";
+import { cities, PROPERTY_TYPES } from "@/lib/data";
+import { AREA_RANGES, PRICE_RANGES } from "@/lib/format";
 import styles from "./SearchBar.module.css";
 
 const CITY_OPTIONS = [
