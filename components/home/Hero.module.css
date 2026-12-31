@@ -95,36 +95,36 @@
   padding-top: 20px;
 }
 
-/* ---------- Right: villa photo inside a glass bubble ---------- */
+/* ---------- Right: villa photo in a clean rounded glass frame ---------- */
 .visual {
   position: relative;
-  height: clamp(300px, 32vw, 460px);
   z-index: 1;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #d0c9f7;
+  box-shadow:
+    0 30px 60px rgba(77, 58, 180, 0.2),
+    0 6px 16px rgba(77, 58, 180, 0.1);
 }
 
-.visual::before {
+/* Glass sheen on top of the photo */
+.visual::after {
   content: "";
   position: absolute;
-  inset: -6% -2% -8% 2%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.22) 46%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(circle at 70% 78%, rgba(204, 197, 249, 0.6), rgba(204, 197, 249, 0) 62%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 34px 60px rgba(77, 58, 180, 0.16), inset 0 -18px 36px rgba(150, 134, 255, 0.12);
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 34%);
   pointer-events: none;
 }
 
 .villa {
-  z-index: 1;
   object-fit: cover;
-  object-position: 52% 58%;
-  border-radius: 50% 50% 48% 52% / 46% 46% 54% 54%;
-  -webkit-mask-image: radial-gradient(ellipse 74% 74% at 52% 50%, #000 68%, transparent 100%);
-  mask-image: radial-gradient(ellipse 74% 74% at 52% 50%, #000 68%, transparent 100%);
-  filter: drop-shadow(0 22px 30px rgba(42, 30, 120, 0.22));
+  object-position: 50% 42%;
+  transform: scale(1.03);
 }
 
 .badge {
@@ -252,9 +252,6 @@
 }
 
 @media (max-width: 1240px) {
-  .visual {
-    height: clamp(280px, 31vw, 380px);
-  }
   .art svg {
     width: min(100%, 270px);
   }
@@ -278,7 +275,6 @@
   .visual {
     order: 2;
     width: min(100%, 560px);
-    height: clamp(270px, 48vw, 400px);
     margin: 4px auto 0;
   }
   .badge {
@@ -329,8 +325,8 @@
     height: 15px;
   }
   .visual {
-    height: clamp(210px, 62vw, 320px);
     margin-top: 0;
+    border-radius: 24px;
   }
   .badge {
     top: 5%;
