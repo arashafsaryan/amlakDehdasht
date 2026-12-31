@@ -22,8 +22,8 @@ export default function Hero() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.visual}>
           <Image
-            src="/images/hero-villa.png"
-            alt="ویلای مدرن شیشه‌ای با نورپردازی گرم در دهدشت"
+            src="/images/photo-1600585154340-be6161a56a0c.jpg"
+            alt="خانه مدرن با نورپردازی گرم در دهدشت"
             fill
             priority
             quality={85}
