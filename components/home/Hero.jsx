@@ -13,8 +13,10 @@ export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.backdrop} aria-hidden="true">
-        <span className={styles.ribbonA} />
-        <span className={styles.ribbonB} />
+        <span className={styles.bubbleA} />
+        <span className={styles.bubbleB} />
+        <span className={styles.bubbleC} />
+        <span className={styles.bubbleD} />
         <span className={styles.glowA} />
         <span className={styles.glowB} />
       </div>
@@ -22,12 +24,12 @@ export default function Hero() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.visual}>
           <Image
-            src="/images/photo-1600585154340-be6161a56a0c.jpg"
-            alt="خانه مدرن با نورپردازی گرم در دهدشت"
+            src="/images/hero.jpg"
+            alt="خانه مدرن شیشه‌ای با نورپردازی گرم در دهدشت"
             fill
             priority
-            quality={85}
-            sizes="(max-width: 1024px) 94vw, 560px"
+            quality={88}
+            sizes="(max-width: 1024px) 94vw, 600px"
             className={styles.villa}
           />
           <div className={styles.badge}>
