@@ -6,7 +6,7 @@ import Icon from "@/components/ui/Icon";
 import Select from "@/components/ui/Select";
 import PropertyCard from "@/components/ui/PropertyCard";
 import { cities, DEAL_TYPES, PROPERTY_TYPES, properties } from "@/lib/data";
-import { faNumber, normalizeDigits } from "@/lib/format";
+import { AREA_RANGES, faNumber, inRange, normalizeDigits, PRICE_RANGES } from "@/lib/format";
 import styles from "./ListingsClient.module.css";
 
 const TABS = [{ value: "all", label: "همه آگهی‌ها" }, ...DEAL_TYPES];
@@ -26,6 +26,16 @@ const CITY_OPTIONS = [
 const TYPE_OPTIONS = [
   { value: "all", label: "همه املاک" },
   ...PROPERTY_TYPES.map((item) => ({ value: item, label: item })),
+];
+
+const PRICE_OPTIONS = [
+  { value: "all", label: "همه قیمت‌ها" },
+  ...PRICE_RANGES.map((item) => ({ value: item.value, label: item.label })),
+];
+
+const AREA_OPTIONS = [
+  { value: "all", label: "همه متراژها" },
+  ...AREA_RANGES.map((item) => ({ value: item.value, label: item.label })),
 ];
 
 const priceValue = (property) => (property.dealType === "rent" ? property.deposit || 0 : property.price);
@@ -54,6 +64,14 @@ export default function ListingsClient() {
     const value = searchParams.get("type");
     return PROPERTY_TYPES.includes(value) ? value : "all";
   });
+  const [price, setPrice] = useState(() => {
+    const value = searchParams.get("price");
+    return PRICE_RANGES.some((item) => item.value === value) ? value : "all";
+  });
+  const [area, setArea] = useState(() => {
+    const value = searchParams.get("area");
+    return AREA_RANGES.some((item) => item.value === value) ? value : "all";
+  });
   const [keyword, setKeyword] = useState(() => searchParams.get("q") || "");
   const [sort, setSort] = useState("newest");
 
@@ -63,10 +81,12 @@ export default function ListingsClient() {
     if (deal !== "all") params.set("deal", deal);
     if (city !== "all") params.set("city", city);
     if (type !== "all") params.set("type", type);
+    if (price !== "all") params.set("price", price);
+    if (area !== "all") params.set("area", area);
     if (keyword.trim()) params.set("q", keyword.trim());
     const query = params.toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [deal, city, type, keyword, pathname, router]);
+  }, [deal, city, type, price, area, keyword, pathname, router]);
 
   const results = useMemo(() => {
     const needle = normalizeDigits(keyword).trim().toLowerCase();
@@ -75,6 +95,8 @@ export default function ListingsClient() {
       .filter((property) => (deal === "all" ? true : property.dealType === deal))
       .filter((property) => (city === "all" ? true : property.citySlug === city))
       .filter((property) => (type === "all" ? true : property.propertyType === type))
+      .filter((property) => inRange(property.price, price, 1e9))
+      .filter((property) => inRange(property.area, area, 1))
       .filter((property) => {
         if (!needle) return true;
         const haystack = normalizeDigits(
@@ -83,14 +105,17 @@ export default function ListingsClient() {
         return haystack.includes(needle);
       })
       .sort(SORTERS[sort] || SORTERS.newest);
-  }, [deal, city, type, keyword, sort]);
+  }, [deal, city, type, price, area, keyword, sort]);
 
-  const hasActiveFilters = deal !== "all" || city !== "all" || type !== "all" || keyword.trim() !== "";
+  const hasActiveFilters =
+    deal !== "all" || city !== "all" || type !== "all" || price !== "all" || area !== "all" || keyword.trim() !== "";
 
   const resetFilters = () => {
     setDeal("all");
     setCity("all");
     setType("all");
+    setPrice("all");
+    setArea("all");
     setKeyword("");
     setSort("newest");
   };
@@ -141,6 +166,22 @@ export default function ListingsClient() {
             onChange={setType}
             options={TYPE_OPTIONS}
             ariaLabel="فیلتر نوع ملک"
+          />
+
+          <Select
+            className={styles.select}
+            value={price}
+            onChange={setPrice}
+            options={PRICE_OPTIONS}
+            ariaLabel="فیلتر محدوده قیمت"
+          />
+
+          <Select
+            className={styles.select}
+            value={area}
+            onChange={setArea}
+            options={AREA_OPTIONS}
+            ariaLabel="فیلتر متراژ"
           />
 
           <Select

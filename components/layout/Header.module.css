@@ -5,65 +5,6 @@
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* ---------- Top info strip ---------- */
-.topbar {
-  max-height: 40px;
-  overflow: hidden;
-  background: #130c3b;
-  color: rgba(235, 231, 255, 0.88);
-  font-size: 11px;
-  transition: max-height 0.3s ease, opacity 0.2s ease;
-}
-
-.scrolled .topbar {
-  max-height: 0;
-  opacity: 0;
-}
-
-.topInner {
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.topInfo {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
-.topInfo a,
-.topInfo span,
-.topNote {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.topInfo a {
-  color: inherit;
-  font-weight: 600;
-  transition: color 0.2s ease;
-}
-
-.topInfo a:hover {
-  color: #fff;
-}
-
-.topInfo svg,
-.topNote svg {
-  width: 14px;
-  height: 14px;
-  color: #b7a2ff;
-}
-
-.topNote {
-  color: rgba(235, 231, 255, 0.68);
-}
-
 /* ---------- Main row ---------- */
 .inner {
   height: var(--header-h);
@@ -244,9 +185,6 @@
 }
 
 @media (max-width: 1024px) {
-  .topbar {
-    display: none;
-  }
   .nav {
     display: none;
   }

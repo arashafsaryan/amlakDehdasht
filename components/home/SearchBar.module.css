@@ -1,55 +1,63 @@
 .bar {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 10px;
-  padding: 12px;
-  border-radius: 30px;
-  background: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 30px 60px rgba(6, 3, 36, 0.38), 0 6px 16px rgba(6, 3, 36, 0.18);
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding: 11px;
+  border-radius: 34px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(244, 242, 255, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 26px 52px rgba(76, 58, 176, 0.16), 0 4px 12px rgba(76, 58, 176, 0.08),
+    inset 0 1px 0 #fff;
+  backdrop-filter: blur(18px);
 }
 
 .fields {
   flex: 1;
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .field {
-  position: relative;
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 8px;
   min-width: 0;
-  padding: 8px 16px;
+  padding: 10px 12px 8px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid #ecebff;
+  box-shadow: 0 6px 16px rgba(70, 60, 150, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.field + .field::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 16%;
-  bottom: 16%;
-  width: 1px;
-  background: #ece8fa;
+.field:hover,
+.field:focus-within {
+  background: #fff;
+  border-color: #c9baf8;
+  box-shadow: 0 10px 22px rgba(86, 58, 200, 0.12);
 }
 
-.tile {
-  width: 46px;
-  height: 46px;
+.iconTile {
+  width: 28px;
+  height: 28px;
   flex: none;
-  border-radius: 15px;
+  margin-top: 1px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #f2edff, #e5dbff);
-  color: var(--purple);
+  background: linear-gradient(145deg, #f2edff, #e3d9ff);
+  color: #5b35d7;
 }
 
-.tile svg {
-  width: 22px;
-  height: 22px;
+.iconTile svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
 }
 
 .fieldBody {
@@ -62,61 +70,122 @@
 
 .label {
   font-size: 10.5px;
-  font-weight: 600;
-  color: #8b86a6;
-  line-height: 1.7;
+  font-weight: 500;
+  color: #8d88a8;
+  line-height: 1.6;
 }
 
 .submit {
   flex: none;
-  height: 72px;
-  padding: 0 34px;
+  height: 62px;
+  padding: 0 24px;
+  border: 0;
   border-radius: 24px;
-  font-size: 15px;
-  gap: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #7f5cf2 0%, #5f36dd 58%, #4b27c2 100%);
+  box-shadow: 0 14px 26px rgba(85, 50, 205, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 32px rgba(85, 50, 205, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.submit:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .submit svg {
-  width: 21px;
-  height: 21px;
-  stroke-width: 2;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.1;
 }
 
-@media (max-width: 1024px) {
+.submitArrow {
+  width: 16px !important;
+  height: 16px !important;
+  opacity: 0.85;
+}
+
+@media (max-width: 1180px) {
   .bar {
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px;
-    border-radius: 26px;
+    max-width: 980px;
+    padding: 9px;
+    border-radius: 30px;
   }
   .field {
-    padding: 8px 10px;
+    padding: 9px 10px 7px;
+    gap: 6px;
+    border-radius: 20px;
   }
-  .tile {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
+  .iconTile {
+    width: 25px;
+    height: 25px;
+    border-radius: 9px;
   }
   .submit {
-    height: 54px;
-    border-radius: 20px;
+    height: 56px;
+    padding: 0 18px;
+    font-size: 13px;
+    border-radius: 21px;
+  }
+}
+
+@media (max-width: 900px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 28px;
+  }
+  .submit {
+    width: 100%;
+    height: 52px;
+    border-radius: 19px;
     font-size: 14px;
   }
 }
 
-@media (max-width: 680px) {
-  .fields {
-    grid-template-columns: 1fr;
+@media (max-width: 600px) {
+  .bar {
+    padding: 8px;
+    border-radius: 26px;
+    gap: 7px;
   }
-  .field + .field::before {
-    right: 12px;
-    left: 12px;
-    top: 0;
-    bottom: auto;
-    width: auto;
-    height: 1px;
+  .fields {
+    gap: 6px;
+  }
+  .field {
+    padding: 8px 9px 6px;
+    border-radius: 18px;
+  }
+  .label {
+    font-size: 9.5px;
+  }
+  .iconTile {
+    width: 23px;
+    height: 23px;
+    border-radius: 8px;
+  }
+  .iconTile svg {
+    width: 13px;
+    height: 13px;
   }
   .submit {
-    height: 52px;
+    height: 48px;
+    font-size: 13px;
+    border-radius: 17px;
   }
 }

@@ -108,10 +108,10 @@
 
 /* ---------- Variant: hero search field ---------- */
 .search .control {
-  height: 30px;
-  justify-content: flex-start;
+  height: 26px;
+  justify-content: space-between;
   gap: 5px;
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 700;
   color: #1b1640;
 }
@@ -119,6 +119,10 @@
 .search .control .chevron {
   width: 15px;
   height: 15px;
+}
+
+.search .control[aria-expanded="true"] .value {
+  color: var(--purple-dark);
 }
 
 .search .menu {
